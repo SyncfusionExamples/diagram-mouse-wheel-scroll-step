@@ -1,0 +1,35 @@
+/* Syncfusion Fluent 2 theme – only the components this sample uses */
+@import '@syncfusion/ej2-fluent2-theme/styles/base/base.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/icons/fluent2.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/button/index.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/popup/index.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/input/index.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/drop-down-base/index.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/drop-down-list/index.css';
+@import '@syncfusion/ej2-fluent2-theme/styles/diagram/index.css';
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--color-sf-content-bg-color);
+  color: var(--color-sf-content-text-color);
+}
+
+.sample-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.sample-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#action-description, #description {
+  max-width: 980px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}

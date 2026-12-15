@@ -1,0 +1,30 @@
+{
+  "name": "diagram-mouse-wheel-scroll-step",
+  "version": "1.0.0",
+  "description": "Syncfusion Angular Diagram sample: Mouse Wheel Scroll Step on a warehouse floor plan",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --open",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@syncfusion/ej2-angular-buttons": "^35.2.12",
+    "@syncfusion/ej2-angular-diagrams": "^35.2.12",
+    "@syncfusion/ej2-angular-dropdowns": "^35.2.17",
+    "@syncfusion/ej2-fluent2-theme": "^35.2.17",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.0",
+    "@angular/cli": "^20.3.0",
+    "@angular/compiler-cli": "^20.3.0",
+    "typescript": "~5.8.0"
+  }
+}

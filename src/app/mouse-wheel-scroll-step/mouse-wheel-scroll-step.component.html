@@ -1,0 +1,64 @@
+<div class="control-section mws-layout">
+    <div class="mws-diagram">
+        <ejs-diagram #diagram id="diagram" width="100%" height="620px"
+            [nodes]="nodes" [connectors]="connectors"
+            [rulerSettings]="rulerSettings" [snapSettings]="snapSettings"
+            [scrollSettings]="scrollSettings" [tool]="tool"
+            (scrollChange)="updateReadout()" (created)="updateReadout()">
+        </ejs-diagram>
+    </div>
+
+    <aside class="mws-panel">
+        <section>
+            <h3 class="mws-heading">Properties</h3>
+            <label class="mws-label" for="scrollStep">Scroll step</label>
+            <ejs-dropdownlist id="scrollStep" width="100%" popupHeight="240px"
+                [dataSource]="stepOptions" [fields]="stepFields" [value]="scrollStep"
+                (change)="onStepChange($event)">
+            </ejs-dropdownlist>
+            <div class="mws-hint">Distance the view moves for one mouse wheel notch.</div>
+        </section>
+
+        <section>
+            <h3 class="mws-heading">Viewport</h3>
+            <div class="mws-readout">
+                <span>Horizontal offset</span><span class="mws-value">{{ horizontalOffset }}</span>
+                <span>Vertical offset</span><span class="mws-value">{{ verticalOffset }}</span>
+                <span>Zoom</span><span class="mws-value">{{ zoom }}%</span>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="mws-heading">Mouse wheel</h3>
+            <ul class="mws-keys">
+                <li><span>Vertical scroll</span><span><kbd>Wheel</kbd></span></li>
+                <li><span>Horizontal scroll</span><span><kbd>Shift</kbd> + <kbd>Wheel</kbd></span></li>
+                <li><span>Zoom</span><span><kbd>Ctrl</kbd> + <kbd>Wheel</kbd></span></li>
+            </ul>
+        </section>
+
+        <button ejs-button cssClass="e-outline" iconCss="e-icons e-refresh" (click)="resetView()">Reset view</button>
+    </aside>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample shows how to control the distance the diagram scrolls for each mouse wheel notch on a warehouse
+        floor plan. Pick a value in the <b>Scroll step</b> dropdown, then scroll: the rulers move in exact steps
+        (for example 50, 100, 150). Hold <b>Shift</b> to scroll horizontally and <b>Ctrl</b> to zoom.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        The <code>mouseWheelScrollStep</code> property of <code>scrollSettings</code> sets, in pixels, how far the
+        diagram moves for one mouse wheel notch. In this sample, the <b>Scroll step</b> dropdown updates the
+        property at runtime, and the <code>scrollChange</code> event refreshes the horizontal and vertical offsets
+        shown in the property panel. Rulers are enabled through <code>rulerSettings.showRulers</code>, so each step
+        is visible on the rulers.
+    </p>
+    <p>
+        Mouse wheel scrolls vertically, <b>Shift</b> + mouse wheel scrolls horizontally, and <b>Ctrl</b> + mouse
+        wheel zooms the diagram.
+    </p>
+</div>

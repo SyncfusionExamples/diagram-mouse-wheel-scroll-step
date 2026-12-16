@@ -50,8 +50,7 @@ const LOCKED_CONNECTOR: ConnectorConstraints =
 export class MouseWheelScrollStepComponent {
     @ViewChild('diagram')
     public diagram: DiagramComponent;
-
-    public scrollStep: number = 50;
+    public scrollStep: number = 10;
 
     public nodes: NodeModel[] = [];
     public connectors: ConnectorModel[] = [];
@@ -63,15 +62,14 @@ export class MouseWheelScrollStepComponent {
         verticalGridlines: { lineColor: '#ededed' }
     };
     public scrollSettings: ScrollSettingsModel = {
-        scrollLimit: 'Diagram'
-        // TODO: scroll step – uncomment after adding the local packages with the new API.
-        // , mouseWheelScrollStep: 50
+        scrollLimit: 'Infinity',
+        mouseWheelScrollStep: 50
     };
 
     public stepOptions: { text: string; value: number }[] = [
-        { text: '10 px – fine', value: 10 },
+        { text: '10 px – default', value: 10 },
         { text: '25 px', value: 25 },
-        { text: '50 px – default', value: 50 },
+        { text: '50 px ', value: 50 },
         { text: '100 px', value: 100 },
         { text: '200 px – fast', value: 200 }
     ];
@@ -88,18 +86,25 @@ export class MouseWheelScrollStepComponent {
 
     /** Updates the scroll step when a value is picked in the dropdown. */
     public onStepChange(args: ChangeEventArgs): void {
-        this.scrollStep = args.value as number;
-        // TODO: scroll step – uncomment after adding the local packages with the new API.
-        // this.diagram.scrollSettings.mouseWheelScrollStep = this.scrollStep;
-        // this.diagram.dataBind();
+        if (args.value == null || !this.diagram) {
+            return;
+        }
+        this.scrollStep = Number(args.value);
+        this.diagram.scrollSettings.mouseWheelScrollStep = this.scrollStep;
+        this.diagram.dataBind();
+
+        console.log(
+            'Updated scroll step:',
+            this.diagram.scrollSettings.mouseWheelScrollStep
+        );
     }
 
     /** Refreshes the offsets shown in the property panel. */
     public updateReadout(): void {
         if (!this.diagram) { return; }
         const settings: ScrollSettingsModel = this.diagram.scrollSettings;
-        this.horizontalOffset = Math.round(settings.horizontalOffset);
-        this.verticalOffset = Math.round(settings.verticalOffset);
+        this.horizontalOffset = Math.round(settings.horizontalOffset ?? 0);
+        this.verticalOffset = Math.round(settings.verticalOffset ?? 0);
         this.zoom = Math.round((settings.currentZoom || 1) * 100);
     }
 

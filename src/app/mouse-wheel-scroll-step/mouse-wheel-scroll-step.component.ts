@@ -63,7 +63,7 @@ export class MouseWheelScrollStepComponent {
     };
     public scrollSettings: ScrollSettingsModel = {
         scrollLimit: 'Infinity',
-        mouseWheelScrollStep: 50
+        mouseWheelScrollStep: 10
     };
 
     public stepOptions: { text: string; value: number }[] = [
